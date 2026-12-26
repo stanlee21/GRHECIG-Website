@@ -423,6 +423,34 @@ details[open] .icon-tile, .icon-tile--accent { background: var(--fresh-400); col
 .media-card__note strong { display: block; color: var(--forest-950); font-size: 1rem; }
 @media (min-width: 640px) { .media-card__note { right: auto; max-width: 340px; } }
 
+/* Mission / vision / promise cards (home, below the purpose statement) */
+.mvp { display: grid; gap: 1.25rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
+@media (min-width: 900px) { .mvp { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.mvp-card {
+  --tone: var(--forest-800); --tint: var(--sage-100);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: clamp(1.75rem, 3vw, 2.4rem);
+  border-radius: var(--r-panel); border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--tint) 0%, rgba(255,255,255,0) 62%), var(--surface);
+}
+.mvp-card::after {
+  content: ""; position: absolute; z-index: -1; width: 240px; height: 240px; border-radius: 50%;
+  right: -110px; top: -110px; border: 28px solid var(--tone); opacity: .05;
+}
+.mvp-card--vision { --tone: #8a5a0f; --tint: var(--gold-100); }
+.mvp-card--promise { --tone: var(--leaf-600); --tint: #eef5dc; }
+.mvp-card__art { width: 148px; height: 104px; margin: 0 0 1.75rem -6px; }
+.mvp-card__eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--tone); }
+.mvp-card h3 { font-size: var(--step-2); color: var(--forest-950); margin: .35rem 0 0; }
+.mvp-card__rule { display: block; width: 36px; height: 3px; border-radius: 3px; background: var(--tone); opacity: .7; margin: 1rem 0 1.1rem; }
+.mvp-card p:not(.mvp-card__eyebrow) { color: var(--ink-soft); line-height: 1.7; }
+@media (min-width: 640px) and (max-width: 899px) {
+  .mvp-card { display: grid; grid-template-columns: 148px 1fr; column-gap: 2rem; align-items: start; }
+  .mvp-card > * { grid-column: 2; }
+  .mvp-card > .mvp-card__art { grid-column: 1; grid-row: 1 / span 4; margin: 0; }
+}
+
 /* Focus tabs (principal activity showcase) */
 .tabs__list { display: flex; gap: .5rem; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; margin-bottom: 1.25rem; }
 .tabs__tab {
