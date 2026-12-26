@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -31,6 +31,18 @@
       <ul class="nav__list">
         <li><a class="nav__link" href="index.html">Home</a></li>
         <li><a class="nav__link" href="about.html">About</a></li>
+        <li class="nav__item--menu">
+          <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="dept-menu">Departments<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav__menu" id="dept-menu" hidden>
+            <ul>
+              <li><a class="nav__menu-link" href="department-agriculture.html"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span><span><b>Agriculture</b><small>Market gardening, organic farming and agribusiness</small></span></a></li>
+              <li><a class="nav__menu-link" href="department-health.html"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><span><b>Health</b><small>Nutrition, food safety and health awareness</small></span></a></li>
+              <li><a class="nav__menu-link" href="department-peace-development.html"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span><span><b>Sustainable Peace and Development</b><small>Empowerment, livelihoods and social cohesion</small></span></a></li>
+              <li><a class="nav__menu-link" href="department-environment.html"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg></span><span><b>Environmental Protection</b><small>Tree planting, waste recycling and soil care</small></span></a></li>
+            </ul>
+            <a class="nav__menu-all" href="departments.html">All departments<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </li>
         <li><a class="nav__link" href="what-we-do.html" aria-current="page">What we do</a></li>
         <li><a class="nav__link" href="projects.html">Projects</a></li>
         <li><a class="nav__link" href="team.html">Team</a></li>
@@ -51,6 +63,14 @@
     <ul class="drawer__list">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
+      <li class="drawer__group"><a href="departments.html">Departments</a>
+        <ul class="drawer__sub" aria-label="Departments">
+          <li><a href="department-agriculture.html">Agriculture</a></li>
+          <li><a href="department-health.html">Health</a></li>
+          <li><a href="department-peace-development.html">Sustainable Peace and Development</a></li>
+          <li><a href="department-environment.html">Environmental Protection</a></li>
+        </ul>
+      </li>
       <li><a href="what-we-do.html" aria-current="page">What we do</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="team.html">Team</a></li>
@@ -67,7 +87,7 @@
   <div class="page-hero__inner">
     <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li><span aria-current="page">What we do</span></li></ol></nav>
     <h1>Our work,<span class="title-serif">from seed to market</span></h1>
-    <p>Eight activity areas, set out in our Articles of Association, that together support farmers, families and the environment.</p>
+    <p>Eight activity areas, set out in our Articles of Association and carried out by our <a href="departments.html" style="color:#fff">four departments</a>.</p>
   </div>
 </section>
 
@@ -91,7 +111,7 @@
     <article class="activity" id="sustainable-agriculture" aria-labelledby="sustainable-agriculture-title">
       <div class="activity__media"><img src="assets/img/women-planting.webp" alt="Women planting crops together in a field" width="1000" height="750" loading="lazy"></div>
       <div>
-        <p class="activity__num">Activity area 1 of 8</p>
+        <p class="activity__num">Activity area 1 of 8 &middot; Led by <a href="department-agriculture.html">Agricultural Department</a></p>
         <h2 id="sustainable-agriculture-title">Sustainable agriculture and food security</h2>
         <p><strong style="color:var(--forest-900)">Growing more food, in ways the land can sustain.</strong></p>
         <p>We promote sustainable agriculture and food security through market gardening, organic farming, climate-smart agriculture and improved livestock production. Market gardening is our principal activity and the base from which our other work grows.</p>
@@ -101,7 +121,7 @@
     <article class="activity" id="empowerment" aria-labelledby="empowerment-title">
       <div class="activity__media"><img src="assets/img/training-session.webp" alt="A woman leading a community training session under a veranda" width="1000" height="750" loading="lazy"></div>
       <div>
-        <p class="activity__num">Activity area 2 of 8</p>
+        <p class="activity__num">Activity area 2 of 8 &middot; Led by <a href="department-peace-development.html">Sustainable Peace and Development Department</a></p>
         <h2 id="empowerment-title">Farmer and community empowerment</h2>
         <p><strong style="color:var(--forest-900)">Skills and support so people can build their own livelihoods.</strong></p>
         <p>We empower farmers, youths, women and vulnerable groups through vocational training, agribusiness incubation, cooperative development and entrepreneurship support.</p>
@@ -111,7 +131,7 @@
     <article class="activity" id="health-nutrition" aria-labelledby="health-nutrition-title">
       <div class="activity__media"><img src="assets/img/vegetables-basket.webp" alt="A basket of fresh tomatoes, carrots and greens" width="1000" height="750" loading="lazy"></div>
       <div>
-        <p class="activity__num">Activity area 3 of 8</p>
+        <p class="activity__num">Activity area 3 of 8 &middot; Led by <a href="department-health.html">Health Department</a></p>
         <h2 id="health-nutrition-title">Health, nutrition and food safety</h2>
         <p><strong style="color:var(--forest-900)">Safe, nutritious food from farm to table.</strong></p>
         <p>We work to improve community health and nutrition by promoting the production, processing and consumption of safe, nutritious and organic agricultural products, alongside health awareness in our community.</p>
@@ -121,7 +141,7 @@
     <article class="activity" id="value-addition" aria-labelledby="value-addition-title">
       <div class="activity__media"><img src="assets/img/tomato-market.webp" alt="Fresh tomatoes stacked for sale at a busy market" width="1000" height="750" loading="lazy"></div>
       <div>
-        <p class="activity__num">Activity area 4 of 8</p>
+        <p class="activity__num">Activity area 4 of 8 &middot; Led by <a href="department-agriculture.html">Agricultural Department</a></p>
         <h2 id="value-addition-title">Agribusiness and value addition</h2>
         <p><strong style="color:var(--forest-900)">More income from every harvest, and less of it lost.</strong></p>
         <p>We support value addition and agribusiness development through the processing, packaging, branding and marketing of agricultural products, to raise incomes and reduce post-harvest losses.</p>
@@ -131,7 +151,7 @@
     <article class="activity" id="inputs-services" aria-labelledby="inputs-services-title">
       <div class="activity__media"><img src="assets/img/seedlings.webp" alt="Young seedlings growing in biodegradable pots" width="1000" height="750" loading="lazy"></div>
       <div>
-        <p class="activity__num">Activity area 5 of 8</p>
+        <p class="activity__num">Activity area 5 of 8 &middot; Led by <a href="department-agriculture.html">Agricultural Department</a></p>
         <h2 id="inputs-services-title">Agricultural inputs and services</h2>
         <p><strong style="color:var(--forest-900)">The right seeds, tools and know-how within reach.</strong></p>
         <p>We provide access to quality agricultural inputs and services, including improved seeds, seedlings, organic fertilisers, animal feed, farm tools and modern farming technologies.</p>
@@ -141,7 +161,7 @@
     <article class="activity" id="market-access" aria-labelledby="market-access-title">
       <div class="activity__media"><img src="assets/img/market-stall.webp" alt="Traders selling vegetables at an outdoor market" width="1000" height="750" loading="lazy"></div>
       <div>
-        <p class="activity__num">Activity area 6 of 8</p>
+        <p class="activity__num">Activity area 6 of 8 &middot; Led by <a href="department-agriculture.html">Agricultural Department</a></p>
         <h2 id="market-access-title">Market access and business support</h2>
         <p><strong style="color:var(--forest-900)">Connecting what farmers grow with people who need it.</strong></p>
         <p>We establish market linkages and business support systems that connect farmers and producers to buyers, cooperatives, digital markets and investment opportunities.</p>
@@ -151,7 +171,7 @@
     <article class="activity" id="environment" aria-labelledby="environment-title">
       <div class="activity__media"><img src="assets/img/seedling-hands.webp" alt="Hands planting a young seedling in dry soil" width="1000" height="750" loading="lazy"></div>
       <div>
-        <p class="activity__num">Activity area 7 of 8</p>
+        <p class="activity__num">Activity area 7 of 8 &middot; Led by <a href="department-environment.html">Environmental Protection Department</a></p>
         <h2 id="environment-title">Environment and natural resource management</h2>
         <p><strong style="color:var(--forest-900)">Farming that protects the land it depends on.</strong></p>
         <p>We promote environmental protection and sustainable resource management through eco-friendly farming practices, waste recycling, tree planting and reduced chemical dependency.</p>
@@ -161,7 +181,7 @@
     <article class="activity" id="partnerships" aria-labelledby="partnerships-title">
       <div class="activity__media"><img src="assets/img/irrigation-team.webp" alt="A team of men installing irrigation pipes on a farm" width="1000" height="750" loading="lazy"></div>
       <div>
-        <p class="activity__num">Activity area 8 of 8</p>
+        <p class="activity__num">Activity area 8 of 8 &middot; Led by <a href="departments.html">All four departments</a></p>
         <h2 id="partnerships-title">Partnerships and collaboration</h2>
         <p><strong style="color:var(--forest-900)">Achieving more by working with others.</strong></p>
         <p>We collaborate with government institutions, NGOs, private-sector actors and development partners to implement agriculture, health, environmental and community empowerment programmes.</p>
@@ -199,6 +219,16 @@
         </ul>
       </div>
       <div class="footer__col">
+        <h2>Departments</h2>
+        <ul>
+          <li><a href="department-agriculture.html">Agriculture</a></li>
+          <li><a href="department-health.html">Health</a></li>
+          <li><a href="department-peace-development.html">Sustainable Peace and Development</a></li>
+          <li><a href="department-environment.html">Environmental Protection</a></li>
+          <li><a href="departments.html">All departments</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
         <h2>Get involved</h2>
         <ul>
           <li><a href="get-involved.html#membership">Membership</a></li>
@@ -223,6 +253,6 @@
   </div>
 </footer>
 <a class="wa-float" href="contact.html" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Chat on WhatsApp</span></a>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=2" defer></script>
 </body>
 </html>

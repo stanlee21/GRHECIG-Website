@@ -61,6 +61,49 @@ const GRHECIG = {
     });
   }
 
+  /* ---- 3b. Departments dropdown in the desktop nav ----------------------- */
+  $$(".nav__trigger").forEach((btn) => {
+    const menu = document.getElementById(btn.getAttribute("aria-controls"));
+    const item = btn.parentElement;
+    if (!menu) return;
+    let timer = null;
+    let byHover = false;
+    const isOpen = () => btn.getAttribute("aria-expanded") === "true";
+    const set = (open) => {
+      clearTimeout(timer);
+      btn.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+      if (!open) byHover = false;
+    };
+    btn.addEventListener("click", () => {
+      // A mouse user who opened it by hovering and then clicks wants it to stay open.
+      if (byHover) { byHover = false; return; }
+      set(!isOpen());
+    });
+    item.addEventListener("keydown", (e) => {
+      const links = $$("a", menu);
+      const i = links.indexOf(document.activeElement);
+      if (e.key === "Escape" && isOpen()) { set(false); btn.focus(); }
+      else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (!isOpen()) set(true);
+        links[(i + 1) % links.length].focus();
+      } else if (e.key === "ArrowUp" && i > -1) {
+        e.preventDefault();
+        i === 0 ? btn.focus() : links[i - 1].focus();
+      }
+    });
+    item.addEventListener("focusout", (e) => { if (!item.contains(e.relatedTarget)) set(false); });
+    document.addEventListener("click", (e) => { if (isOpen() && !item.contains(e.target)) set(false); });
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      item.addEventListener("mouseenter", () => { if (!isOpen()) { set(true); byHover = true; } else clearTimeout(timer); });
+      item.addEventListener("mouseleave", () => {
+        if (item.contains(document.activeElement) && !byHover) return;
+        timer = setTimeout(() => set(false), 200);
+      });
+    }
+  });
+
   /* ---- 4. Accessible tabs (any [role=tablist]) --------------------------- */
   $$("[role='tablist']").forEach((list) => {
     const tabs = $$("[role='tab']", list);
