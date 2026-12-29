@@ -4,11 +4,14 @@
 
 /* ---- 1. Site settings: replace these with the official details ---------- */
 const GRHECIG = {
-  // Official email that receives form enquiries. Placeholder until confirmed.
-  email: "hello@grhecig.example",
-  // Official WhatsApp number in international format, digits only, e.g. "2376XXXXXXXX".
+  // Official email that receives form enquiries.
+  email: "Greenheartsempowerment@gmail.com",
+  // Official WhatsApp number in international format, digits only.
   // Leave empty to hide the WhatsApp shortcut button and WhatsApp send option.
-  whatsapp: "",
+  whatsapp: "237676488268",
+  // The same number as people should read it, and as a tap-to-call link.
+  phone: "+237 676 488 268",
+  phoneLink: "+237676488268",
 };
 
 (function () {
@@ -263,7 +266,11 @@ const GRHECIG = {
     else waFloat.hidden = true;
   }
   $$("[data-whatsapp]").forEach((el) => {
-    if (GRHECIG.whatsapp) { el.href = waLink(); el.textContent = "+" + GRHECIG.whatsapp; }
+    if (GRHECIG.whatsapp) { el.href = waLink(); el.hidden = false; } else el.hidden = true;
+  });
+  $$("[data-phone]").forEach((el) => {
+    el.textContent = GRHECIG.phone;
+    if (el.tagName === "A") el.href = "tel:" + GRHECIG.phoneLink;
   });
 
   /* ---- 7. Enquiry forms --------------------------------------------------- */

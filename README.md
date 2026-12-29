@@ -28,13 +28,10 @@ Styles live in `assets/css/styles.css`; behaviour in `assets/js/main.js`; images
 
 ## Before going live: replace placeholders
 
-1. **Email and WhatsApp.** Open `assets/js/main.js` and edit the settings at the top:
-   ```js
-   email: "hello@grhecig.example",   // official email address
-   whatsapp: "",                     // e.g. "2376XXXXXXXX" — digits only; shows the WhatsApp button when set
-   ```
-   Every email link and every form uses these values. `.example` addresses cannot receive mail,
-   so the forms will not reach anyone until this is changed.
+1. **Email, phone and WhatsApp.** Set. The official email is Greenheartsempowerment@gmail.com and the
+   phone/WhatsApp number is +237 676 488 268. To change them, edit the settings at the top of
+   `assets/js/main.js` (`email`, `whatsapp`, `phone`, `phoneLink`), and also the same text in each page's
+   footer and on `contact.html`, which show the details even if JavaScript is off.
 2. **Photos.** All photos are free Unsplash placeholders (credits below). Replace them with GRHECIG's own
    photos, keeping the same file names in `assets/img/`, or update the `src` in the HTML.
    Get permission from anyone identifiable before publishing.

@@ -850,3 +850,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .hero__slide:not(.is-active) { display: none !important; }
   .hero, .page-hero { min-height: 0; color: #000; }
 }
+
+/* Long email addresses wrap instead of widening the page on small screens */
+.contact-card > div{min-width:0}
+[data-email]{overflow-wrap:anywhere}
