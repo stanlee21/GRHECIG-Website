@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/styles.css?v=5">
+<link rel="stylesheet" href="assets/css/styles.css?v=7">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -82,14 +82,84 @@
   </div>
 </div>
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__media"><img src="assets/img/hero-lettuce-rows.webp" alt="Rows of green lettuce growing in a market garden" width="2200" height="1656" fetchpriority="high"></div>
-  <div class="hero__inner">
-    <h1 class="hero__title" id="hero-title"><span>Growing sustainable communities,</span><span class="title-serif">one harvest at a time</span></h1>
-    <p class="hero__lead">Green Hearts Empowerment Common Initiative Group brings farmers, women and young people across Cameroon&rsquo;s North West Region together to grow safe food, care for the land and build livelihoods that last.</p>
-    <div class="hero__actions">
-      <a class="btn btn--accent" href="get-involved.html">Get involved</a>
-      <a class="btn btn--ghost-light" href="what-we-do.html">See what we do</a>
+<section class="hero hero--carousel" id="hero" aria-roledescription="carousel" aria-label="Why GRHECIG exists">
+  <div class="hero__slides" id="hero-slides" aria-live="off">
+    <div class="hero__slide is-active" id="hero-slide-1" role="group" aria-roledescription="slide" aria-label="1 of 5: Our purpose">
+      <div class="hero__media"><img src="assets/img/hero-lettuce-rows.webp" alt="Rows of green lettuce growing in a market garden" width="1920" height="1445" style="object-position: 50% 60%" fetchpriority="high"></div>
+      <div class="hero__inner hero__copy">
+        <p class="hero__kicker">Green Hearts Empowerment CIG &middot; North West Region</p>
+        <h1 class="hero__title" id="hero-title"><span>Growing sustainable communities,</span><span class="title-serif">one harvest at a time</span></h1>
+        <p class="hero__lead">Green Hearts Empowerment Common Initiative Group brings farmers, women and young people across Cameroon&rsquo;s North West Region together to grow safe food, care for the land and build livelihoods that last.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="get-involved.html">Get involved</a>
+          <a class="btn btn--ghost-light" href="what-we-do.html">See what we do</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__slide" id="hero-slide-2" role="group" aria-roledescription="slide" aria-label="2 of 5: Agriculture" aria-hidden="true" inert>
+      <div class="hero__media"><img src="assets/img/farmer-field.webp" alt="A farmer checking young bean plants in a green field below the hills" width="1800" height="1202" style="object-position: 40% 45%" loading="lazy" decoding="async"></div>
+      <div class="hero__inner hero__copy">
+        <p class="hero__kicker">Agricultural Department</p>
+        <h2 class="hero__title"><span>Safe food from</span><span class="title-serif">healthy, living soil</span></h2>
+        <p class="hero__lead">We work to help farmers grow more safe food through market gardening, organic and climate-smart methods, better farm inputs and fairer access to markets.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="department-agriculture.html">Explore agriculture</a>
+          <a class="btn btn--ghost-light" href="get-involved.html">Get involved</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__slide" id="hero-slide-3" role="group" aria-roledescription="slide" aria-label="3 of 5: Health" aria-hidden="true" inert>
+      <div class="hero__media"><img src="assets/img/woman-smiling-field.webp" alt="A smiling mother, her baby on her back, harvesting greens with neighbours" width="1400" height="933" style="object-position: 45% 40%" loading="lazy" decoding="async"></div>
+      <div class="hero__inner hero__copy">
+        <p class="hero__kicker">Health Department</p>
+        <h2 class="hero__title"><span>Healthy food,</span><span class="title-serif">healthier families</span></h2>
+        <p class="hero__lead">We work to link what families grow with how they eat and live, so that good harvests become better nutrition, safer food and stronger health.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="department-health.html">Explore health</a>
+          <a class="btn btn--ghost-light" href="get-involved.html">Get involved</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__slide" id="hero-slide-4" role="group" aria-roledescription="slide" aria-label="4 of 5: Peace &amp; development" aria-hidden="true" inert>
+      <div class="hero__media"><img src="assets/img/rice-field-group.webp" alt="A group of women transplanting rice together in a bright green field" width="1400" height="1050" style="object-position: 50% 70%" loading="lazy" decoding="async"></div>
+      <div class="hero__inner hero__copy">
+        <p class="hero__kicker">Sustainable Peace and Development Department</p>
+        <h2 class="hero__title"><span>Skills, livelihoods and</span><span class="title-serif">communities that stand together</span></h2>
+        <p class="hero__lead">We work to open doors for women, young people and vulnerable groups through training, entrepreneurship and cooperatives, and to build the trust that peaceful communities depend on.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="department-peace-development.html">Explore peace &amp; development</a>
+          <a class="btn btn--ghost-light" href="get-involved.html">Get involved</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__slide" id="hero-slide-5" role="group" aria-roledescription="slide" aria-label="5 of 5: Environment" aria-hidden="true" inert>
+      <div class="hero__media"><img src="assets/img/seedling-hands.webp" alt="Hands pressing soil around a young tree seedling" width="1000" height="750" style="object-position: 60% 50%" loading="lazy" decoding="async"></div>
+      <div class="hero__inner hero__copy">
+        <p class="hero__kicker">Environmental Protection Department</p>
+        <h2 class="hero__title"><span>Caring for the land</span><span class="title-serif">that feeds us</span></h2>
+        <p class="hero__lead">We work to plant trees, recycle waste, reduce harmful chemicals and manage soil and water wisely, so the land keeps feeding the North West for generations to come.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="department-environment.html">Explore environment</a>
+          <a class="btn btn--ghost-light" href="get-involved.html">Get involved</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__inner hero__bottom">
+    <div class="hero__controls">
+      <div class="hero__tabs" role="group" aria-label="Choose a slide">
+        <button class="hero__tab" type="button" data-slide="0" aria-controls="hero-slide-1" aria-current="true"><span class="hero__tab-num" aria-hidden="true">01</span><span class="hero__tab-label"><span class="sr-only">Show slide 1: </span>Our purpose</span><span class="hero__tab-bar" aria-hidden="true"><span></span></span></button>
+        <button class="hero__tab" type="button" data-slide="1" aria-controls="hero-slide-2"><span class="hero__tab-num" aria-hidden="true">02</span><span class="hero__tab-label"><span class="sr-only">Show slide 2: </span>Agriculture</span><span class="hero__tab-bar" aria-hidden="true"><span></span></span></button>
+        <button class="hero__tab" type="button" data-slide="2" aria-controls="hero-slide-3"><span class="hero__tab-num" aria-hidden="true">03</span><span class="hero__tab-label"><span class="sr-only">Show slide 3: </span>Health</span><span class="hero__tab-bar" aria-hidden="true"><span></span></span></button>
+        <button class="hero__tab" type="button" data-slide="3" aria-controls="hero-slide-4"><span class="hero__tab-num" aria-hidden="true">04</span><span class="hero__tab-label"><span class="sr-only">Show slide 4: </span>Peace &amp; development</span><span class="hero__tab-bar" aria-hidden="true"><span></span></span></button>
+        <button class="hero__tab" type="button" data-slide="4" aria-controls="hero-slide-5"><span class="hero__tab-num" aria-hidden="true">05</span><span class="hero__tab-label"><span class="sr-only">Show slide 5: </span>Environment</span><span class="hero__tab-bar" aria-hidden="true"><span></span></span></button>
+      </div>
+      <div class="hero__buttons">
+        <button class="hero__btn" type="button" data-hero="prev" aria-controls="hero-slides" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="hero__btn hero__btn--toggle" type="button" data-hero="toggle" aria-controls="hero-slides" aria-label="Pause slides"><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5v14"/><path d="M15 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+        <button class="hero__btn" type="button" data-hero="next" aria-controls="hero-slides" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
     </div>
     <div class="hero__foot">
       <a class="hero__scroll" href="#intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Scroll to learn more</a>
@@ -451,6 +521,6 @@
   </div>
 </footer>
 <a class="wa-float" href="contact.html" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Chat on WhatsApp</span></a>
-<script src="assets/js/main.js?v=2" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>

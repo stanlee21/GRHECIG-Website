@@ -47,6 +47,9 @@ Styles live in `assets/css/styles.css`; behaviour in `assets/js/main.js`; images
    Peace and Development page (especially "Dialogue and social cohesion") is based on Objectives 2
    and 8 and needs the Executive Bureau's approval. Department leads, when appointed, can be added
    to each department page.
+   The five home-page hero slides (one intro plus one per department) were also written for the site
+   and need the same approval. Edit them in `index.html` inside `<section class="hero hero--carousel">`;
+   each slide's photo is a placeholder that can be swapped for GRHECIG's own.
 6. **Map.** The contact page links to a Google Maps search for "Mile 2 Nkwen Bamenda". Replace it with
    the exact office pin once confirmed.
 7. **Registration.** The site does not claim GRHECIG is officially registered. Add that only once the

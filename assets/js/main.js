@@ -104,6 +104,100 @@ const GRHECIG = {
     }
   });
 
+  /* ---- 3c. Home hero slides ---------------------------------------------- */
+  const hero = $(".hero--carousel");
+  if (hero) {
+    const DELAY = 7000;
+    const slides = $$(".hero__slide", hero);
+    const tabs = $$(".hero__tab", hero);
+    const region = $("#hero-slides", hero);
+    const toggle = $("[data-hero='toggle']", hero);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    hero.style.setProperty("--hero-delay", DELAY / 1000 + "s");
+
+    let index = 0;
+    let stopped = reduceMotion; // stopped by the visitor, or by their motion setting
+    const holds = new Set();    // short pauses: hover, focus, off-screen, hidden tab
+    let timer = null, startedAt = 0, remaining = DELAY;
+
+    const schedule = () => {
+      clearTimeout(timer); timer = null;
+      const running = !stopped && holds.size === 0;
+      hero.classList.toggle("is-stopped", stopped);
+      hero.classList.toggle("is-paused", !stopped && !running);
+      if (running) { startedAt = Date.now(); timer = setTimeout(() => show(index + 1), remaining); }
+    };
+
+    const show = (i) => {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => {
+        const on = n === index;
+        s.classList.toggle("is-active", on);
+        if (on) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+        s.inert = !on;
+      });
+      tabs.forEach((t, n) => (n === index ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
+      remaining = DELAY;
+      schedule();
+    };
+
+    const hold = (reason) => {
+      if (timer) remaining = Math.max(0, remaining - (Date.now() - startedAt));
+      holds.add(reason); schedule();
+    };
+    const release = (reason) => { if (holds.delete(reason)) schedule(); };
+
+    const setStopped = (value) => {
+      stopped = value;
+      toggle.setAttribute("aria-label", stopped ? "Play slides" : "Pause slides");
+      region.setAttribute("aria-live", stopped ? "polite" : "off");
+      if (!stopped) remaining = DELAY;
+      schedule();
+    };
+
+    // The visitor takes over: stop the automatic movement
+    const go = (i) => { if (!stopped) setStopped(true); show(i); };
+    $("[data-hero='prev']", hero).addEventListener("click", () => go(index - 1));
+    $("[data-hero='next']", hero).addEventListener("click", () => go(index + 1));
+    toggle.addEventListener("click", () => setStopped(!stopped));
+    tabs.forEach((t, n) => t.addEventListener("click", () => go(n)));
+
+    // Arrow keys move between slides while a slide control has focus
+    $(".hero__controls", hero).addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      go(index + (e.key === "ArrowRight" ? 1 : -1));
+      if (e.target.classList.contains("hero__tab")) tabs[index].focus();
+    });
+
+    // Swipe on touch screens
+    let x0 = null, y0 = null;
+    region.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    region.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(index + (dx < 0 ? 1 : -1));
+      x0 = y0 = null;
+    }, { passive: true });
+
+    // Pause while the visitor is reading, using the keyboard, or not looking
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      hero.addEventListener("mouseenter", () => hold("hover"));
+      hero.addEventListener("mouseleave", () => release("hover"));
+    }
+    hero.addEventListener("focusin", () => hold("focus"));
+    hero.addEventListener("focusout", (e) => { if (!hero.contains(e.relatedTarget)) release("focus"); });
+    document.addEventListener("visibilitychange", () => (document.hidden ? hold("hidden") : release("hidden")));
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => (entry.isIntersecting ? release("offscreen") : hold("offscreen")), { threshold: 0.25 }).observe(hero);
+    }
+
+    // Fetch the other slides' photos once the page has loaded, so none fades in blank
+    window.addEventListener("load", () => $$("img[loading='lazy']", region).forEach((img) => (img.loading = "eager")));
+
+    setStopped(stopped);
+  }
+
   /* ---- 4. Accessible tabs (any [role=tablist]) --------------------------- */
   $$("[role='tablist']").forEach((list) => {
     const tabs = $$("[role='tab']", list);
