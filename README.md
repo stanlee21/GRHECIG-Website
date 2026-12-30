@@ -32,7 +32,7 @@ Styles live in `assets/css/styles.css`; behaviour in `assets/js/main.js`; images
    phone/WhatsApp number is +237 676 488 268. To change them, edit the settings at the top of
    `assets/js/main.js` (`email`, `whatsapp`, `phone`, `phoneLink`), and also the same text in each page's
    footer and on `contact.html`, which show the details even if JavaScript is off.
-2. **Photos.** All photos are free Unsplash placeholders (credits below). Replace them with GRHECIG's own
+2. **Photos.** All photos are free placeholders from Unsplash, Wikimedia Commons and rawpixel (credits below). Replace them with GRHECIG's own
    photos, keeping the same file names in `assets/img/`, or update the `src` in the HTML.
    Get permission from anyone identifiable before publishing.
 3. **Team photos and bios.** `team.html` shows initials. Add approved photos and short bios with consent.
@@ -101,5 +101,19 @@ Then open http://localhost:8080.
 | soil-hands.webp | GreenForce Staffing |
 | planting-rows.webp | EqualStock |
 | community-field.webp | Annie Spratt |
+
+### Other free photos (not Unsplash)
+
+The four CC BY photos need visible credit on the site. All six are credited on `privacy.html#photo-credits` (linked from every footer).
+Keep that list in step if you change or remove them.
+
+| File | Source and licence |
+|------|--------------------|
+| health-checkup.webp | U.S. Embassy Ghana, public domain (via rawpixel) |
+| health-worker-children.webp | Public domain (via rawpixel, image 8759792). Shows a Cameroon MINSANTE malaria campaign vest |
+| peace-community-gathering.webp | "Speaking out" by DFID, CC BY 2.0 (Flickr 12324137973) |
+| tree-nursery.webp | "Africa Food Security 20" by Kate Holt/AusAID, CC BY 2.0 (Wikimedia Commons) |
+| community-cleanup.webp | "Community clean up campaign 11" by Shadrack D Nantomah, CC BY 4.0 (Wikimedia Commons) |
+| tree-planting-cameroon.webp | "Cameroon 2007 - men planting trees" by Trees for the Future, CC BY 2.0 (Wikimedia Commons) |
 
 Icons: Lucide (ISC licence). Fonts: Plus Jakarta Sans and Instrument Serif (Google Fonts, OFL).
