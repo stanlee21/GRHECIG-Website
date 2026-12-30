@@ -414,7 +414,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero__slide.is-active .hero__copy > :nth-child(2) { animation-delay: .08s; }
   .hero__slide.is-active .hero__copy > :nth-child(3) { animation-delay: .16s; }
   .hero__slide.is-active .hero__copy > :nth-child(4) { animation-delay: .24s; }
-  .hero__slide.is-active .hero__copy > :nth-child(5) { animation-delay: .32s; }
   .hero--carousel .hero__media img { animation: none; }
   .hero__slide.is-active .hero__media img { animation: hero-drift 9s var(--ease-out) both; }
 }
@@ -884,25 +883,4 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 @media (min-width: 960px) {
   .care-area { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: var(--s-8); }
   .care-area__head { position: sticky; top: 110px; }
-}
-
-/* Home hero: each department slide lists its main areas of work */
-.hero__areas {
-  list-style: none; padding: 0; margin: var(--s-5) 0 0; max-width: 40rem;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem;
-}
-.hero__areas li {
-  display: flex; align-items: baseline; gap: .55rem; padding: .55rem .85rem;
-  border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(8,43,21,.35);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  color: #fff; font-size: .92rem; font-weight: 500; line-height: 1.3;
-}
-.hero__areas span { flex: none; font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; color: var(--fresh-300); }
-.hero--carousel .hero__areas + .hero__actions { margin-top: var(--s-5); }
-@media (max-width: 699px) {
-  .hero__areas { gap: .4rem; margin-top: var(--s-4); }
-  .hero__areas li { padding: .45rem .6rem; font-size: .8rem; gap: .4rem; }
-  .hero__areas span { font-size: .95rem; }
-  /* Department slides keep one button on phones; slide 1 and the menu still offer Get involved */
-  .hero__slide:not(:first-child) .hero__actions .btn--ghost-light { display: none; }
 }
